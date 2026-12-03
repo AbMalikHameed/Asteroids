@@ -2,6 +2,7 @@ import pygame
 from constants import SCREEN_HEIGHT
 from constants import SCREEN_WIDTH
 from logger import log_state
+from player import Player
 
 
 def main():
@@ -15,6 +16,9 @@ def main():
     clock = pygame.time.Clock()
     dt = 0.0
 
+    #create player
+    player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+
     #main game loop
     while True:
         log_state()
@@ -23,7 +27,14 @@ def main():
                 return
         #fill screen with black
         screen.fill("black")
+
+        #draws player every frame
+        player.draw(screen)
+
+        #redraw everyhting from top
         pygame.display.flip()
+
+
 
         dt = clock.tick(60)/1000
 
