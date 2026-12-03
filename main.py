@@ -16,7 +16,12 @@ def main():
     clock = pygame.time.Clock()
     dt = 0.0
 
+    #groups to make implementation easier (can call things like update on group instead of indivual sprites)
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
     #create player
+    Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
 
     #main game loop
@@ -29,10 +34,11 @@ def main():
         screen.fill("black")
 
         #update player movement
-        player.update(dt)
+        updatable.update(dt)
 
         #draws player every frame
-        player.draw(screen)
+        for sprite in drawable:
+            sprite.draw(screen)
 
         #redraw everyhting from top
         pygame.display.flip()
