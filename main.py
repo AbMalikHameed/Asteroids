@@ -11,6 +11,10 @@ def main():
     #set up screen and dimensions
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    #set up clock
+    clock = pygame.time.Clock()
+    dt = 0.0
+
     #main game loop
     while True:
         log_state()
@@ -20,6 +24,8 @@ def main():
         #fill screen with black
         screen.fill("black")
         pygame.display.flip()
+
+        dt = clock.tick(60)/1000
 
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
