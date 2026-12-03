@@ -28,6 +28,9 @@ def main():
         #fill screen with black
         screen.fill("black")
 
+        #update player movement
+        player.update(dt)
+
         #draws player every frame
         player.draw(screen)
 
