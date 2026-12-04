@@ -3,6 +3,7 @@ from typing import override
 import pygame
 import circleshape
 import constants
+from shot import Shot
 
 
 class Player(circleshape.CircleShape):
@@ -43,3 +44,13 @@ class Player(circleshape.CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()
+
+    def shoot(self) -> None:
+        shot = Shot(self.position.x, self.position.y)
+
+        unit_vector = pygame.Vector2(0,1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+        rotated_with_speed = rotated_vector * constants.PLAYER_SHOOT_SPEED
+        shot.velocity = rotated_with_speed
