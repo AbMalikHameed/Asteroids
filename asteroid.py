@@ -31,15 +31,8 @@ class Asteroid(circleshape.CircleShape):
 
         rand_angle = random.uniform(20, 50)
 
-        #getting velocity for direction of new asteroids
-        first_asteroid_velocity = self.velocity.rotate(rand_angle)
-        second_asteroid_velocity = self.velocity.rotate(-rand_angle)
-
         new_radius = self.radius - constants.ASTEROID_MIN_RADIUS
 
-        #creating two new asteroids
-        asteroid_1 = Asteroid(self.position.x, self.position.y, new_radius)
-        asteroid_2 = Asteroid(self.position.x, self.position.y, new_radius)
-
-        asteroid_1.velocity = first_asteroid_velocity * 1.2
-        asteroid_2.velocity = second_asteroid_velocity * 1.2
+        for angle in (rand_angle, -rand_angle):
+            new_asteroid = Asteroid(self.position.x, self.position.y, new_radius)
+            new_asteroid.velocity = self.velocity.rotate(angle) * 1.2
